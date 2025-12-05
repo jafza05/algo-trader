@@ -92,9 +92,12 @@ class Database:
                     ex_open REAL,
                     ex_close REAL,
                     overnight_return REAL,
+                    expected_return REAL,
                     gap_vs_dividend REAL,
                     benchmark_return REAL,
                     adjusted_gap REAL,
+                    intraday_return REAL,
+                    full_day_return REAL,
                     created_at TEXT DEFAULT CURRENT_TIMESTAMP,
                     UNIQUE(ex_date, ticker)
                 )
