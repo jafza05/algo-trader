@@ -1,0 +1,155 @@
+# Dividend Anomaly Discovery - Universe Configuration
+
+# Data collection settings
+collection:
+  # How far back to collect price data
+  price_history_days: 730  # 2 years
+  
+  # How far back to collect dividend data
+  dividend_history_days: 730
+  
+  # Options data (Alpaca only has from Feb 2024)
+  options_start_date: "2024-02-01"
+
+# Anomaly detection thresholds
+thresholds:
+  # Minimum number of dividend events to consider statistically significant
+  min_dividend_events: 20
+  
+  # P-value threshold for flagging anomalies
+  significance_level: 0.05
+  
+  # Minimum deviation from expected gap to flag
+  min_gap_deviation: 0.10  # 10% deviation from dividend amount
+  
+  # IV anomaly threshold (deviation from fitted surface)
+  iv_anomaly_threshold: 0.05  # 5% IV deviation
+
+# Ticker universe organized by category
+universe:
+  
+  # Roundhill WeeklyPay ETFs - Single stock covered calls with 120% leverage target
+  roundhill_weeklypay:
+    - NVDW   # NVDA WeeklyPay
+    - TSLW   # TSLA WeeklyPay
+    - AAPW   # AAPL WeeklyPay
+    - METW   # META WeeklyPay
+    - AMZW   # AMZN WeeklyPay
+    - GOOW   # GOOGL WeeklyPay
+    - MSFW   # MSFT WeeklyPay
+    - COIW   # COIN WeeklyPay
+    - MSTW   # MSTR WeeklyPay
+    - PLTW   # PLTR WeeklyPay
+    - AMDW   # AMD WeeklyPay
+    - AVGW   # AVGO WeeklyPay
+    - NFLW   # NFLX WeeklyPay
+    - HOOW   # HOOD WeeklyPay
+    - BRKW   # BRK.B WeeklyPay
+  
+  # Roundhill 0DTE ETFs - Zero-days-to-expiration covered calls
+  roundhill_0dte:
+    - QDTE   # QQQ 0DTE
+    - XDTE   # SPY 0DTE
+    - RDTE   # Russell 2000 0DTE
+  
+  # YieldMax ETFs - High yield option income
+  yieldmax:
+    - TSLY   # TSLA Option Income
+    - NVDY   # NVDA Option Income
+    - CONY   # COIN Option Income
+    - ULTY   # Ultra Option Income
+    - YMAX   # Universe Fund of Option Income
+    - YMAG   # Magnificent 7 Fund
+    - GPTY   # AI & Tech Portfolio
+    - CHPY   # Semiconductor Portfolio
+    - QDTY   # Nasdaq 100 0DTE
+    - SDTY   # S&P 500 0DTE
+    - RDTY   # R2000 0DTE
+  
+  # GraniteShares YieldBOOST
+  graniteshares:
+    - TSYY   # TSLA YieldBOOST
+    - NVYY   # NVDA YieldBOOST
+    - COYY   # COIN YieldBOOST
+    - TQQY   # QQQ YieldBOOST
+    - YSPY   # SPY YieldBOOST
+  
+  # Defiance ETFs
+  defiance:
+    - USOY   # Oil Enhanced Options Income
+    - IWMY   # R2000 Enhanced Options Income
+    - WDTE   # S&P 500 Enhanced Options & 0DTE
+    - QQQY   # Nasdaq 100 Target 30 Income
+    - GLDY   # Gold Enhanced Options Income
+  
+  # SoFi Weekly ETFs - More conservative, sustainable dividends
+  sofi:
+    - WKLY   # Weekly Dividend ETF
+    - TGIF   # Weekly Income ETF (fixed income)
+  
+  # Crypto-related weekly payers
+  crypto_weekly:
+    - YBTC   # Roundhill Bitcoin Covered Call
+    - YETH   # Roundhill Ether Covered Call
+    - BLOX   # Nicholas Crypto Income
+  
+  # Reference: Underlying assets for correlation analysis
+  underlyings:
+    - NVDA
+    - TSLA
+    - AAPL
+    - META
+    - AMZN
+    - GOOGL
+    - MSFT
+    - COIN
+    - MSTR
+    - PLTR
+    - AMD
+    - AVGO
+    - NFLX
+    - HOOD
+    - BRK-B
+    - SPY
+    - QQQ
+    - IWM
+
+  # Traditional high-yield for comparison (monthly/quarterly payers)
+  traditional_high_yield:
+    - JEPI   # JPMorgan Equity Premium Income
+    - JEPQ   # JPMorgan Nasdaq Equity Premium
+    - XYLD   # Global X S&P 500 Covered Call
+    - QYLD   # Global X Nasdaq 100 Covered Call
+    - RYLD   # Global X Russell 2000 Covered Call
+    - SCHD   # Schwab US Dividend Equity
+    - VYM    # Vanguard High Dividend Yield
+    - HDV    # iShares Core High Dividend
+
+# Mapping of weekly payers to their underlying assets
+underlying_map:
+  NVDW: NVDA
+  TSLW: TSLA
+  AAPW: AAPL
+  METW: META
+  AMZW: AMZN
+  GOOW: GOOGL
+  MSFW: MSFT
+  COIW: COIN
+  MSTW: MSTR
+  PLTW: PLTR
+  AMDW: AMD
+  AVGW: AVGO
+  NFLW: NFLX
+  HOOW: HOOD
+  BRKW: BRK-B
+  QDTE: QQQ
+  XDTE: SPY
+  RDTE: IWM
+  TSLY: TSLA
+  NVDY: NVDA
+  CONY: COIN
+  TSYY: TSLA
+  NVYY: NVDA
+  COYY: COIN
+  TQQY: QQQ
+  YSPY: SPY
